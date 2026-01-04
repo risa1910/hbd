@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadiah Spesial 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+/* ===== BACKGROUND ===== */
+body{
+  height:100vh;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at top,#ffe4ef,#ffd1dc),
+    linear-gradient(180deg,#fff1f5,#e6f7ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#5b1f33;
+}
+
+/* ===== FLOWER FALL ===== */
+.flower{
+  position:fixed;
+  top:-10vh;
+  font-size:18px;
+  animation:fall linear infinite;
+  opacity:.6;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+
+/* ===== PAGE ===== */
+.page{
+  position:absolute;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:fade .6s ease;
+}
+.hidden{display:none}
+@keyframes fade{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== CARD ===== */
+.card{
+  width:90%;
+  max-width:390px;
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(20px);
+  padding:30px;
+  border-radius:32px;
+  text-align:center;
+  box-shadow:0 20px 45px rgba(0,0,0,.25);
+}
+
+/* ===== TEXT ===== */
+h2,h3{color:#7b2d45;font-weight:700}
+p{color:#5b3a44;font-size:.95rem}
+
+/* ===== BUTTON ===== */
+button{
+  margin-top:14px;
+  padding:10px 30px;
+  border:none;
+  border-radius:25px;
+  font-size:.95rem;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.08)}
+.home{background:#fff;color:#7b2d45}
+.next{background:#ffcad8;color:#7b2d45}
+
+/* ===== LINK BUNGA ===== */
+.link-bunga{
+  display:inline-block;
+  margin-top:14px;
+  padding:12px 28px;
+  border-radius:28px;
+  background:linear-gradient(135deg,#ff9bbd,#ffd1dc);
+  color:#7b2d45;
+  font-weight:600;
+  text-decoration:none;
+  box-shadow:0 12px 25px rgba(255,155,189,.45);
+  transition:.35s;
+}
+.link-bunga:hover{
+  transform:scale(1.08);
+  box-shadow:0 18px 35px rgba(255,155,189,.6);
+}
+
+/* ===== INPUT ===== */
+input{
+  margin-top:10px;
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  width:100%;
+}
+
+/* ===== CONFETTI ===== */
+.confetti{
+  position:fixed;
+  width:8px;height:8px;
+  animation:confetti 1.8s ease-out forwards;
+}
+@keyframes confetti{
+  to{
+    transform:translate(var(--x),var(--y)) rotate(720deg);
+    opacity:0;
+  }
+}
+
+/* ===== ENVELOPE ===== */
+.envelope{
+  font-size:85px;
+  cursor:pointer;
+  animation:shake 1.5s infinite;
+}
+@keyframes shake{50%{transform:rotate(6deg)}}
+
+/* ===== LETTER ===== */
+.letter{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:#fff;
+  padding:30px;
+  width:88%;
+  max-width:420px;
+  border-radius:28px;
+  animation:open .6s forwards;
+  z-index:20;
+}
+@keyframes open{
+  to{transform:translate(-50%,-50%) scale(1)}
+}
+
+/* ===== GIFT ===== */
+.gift{
+  font-size:90px;
+  cursor:pointer;
+  animation:bounce 1.4s infinite;
+}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+
+.pop{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  font-size:70px;
+}
+
+/* ===== PAGE 6 FLOWER ===== */
+.garden{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  align-items:flex-end;
+  height:200px;
+  margin-top:18px;
+}
+.plant{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.stem{
+  width:6px;
+  height:0;
+  background:linear-gradient(to top,#3f8f4e,#6bcf8e);
+  border-radius:12px;
+  animation:grow 3s ease-out forwards;
+}
+.bloom{
+  font-size:40px;
+  opacity:0;
+  transform:scale(.3);
+  animation:bloom 2.5s ease-out forwards;
+  animation-delay:2.4s;
+}
+@keyframes grow{to{height:140px}}
+@keyframes bloom{
+  70%{opacity:1;transform:scale(1.15)}
+  100%{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<18;i++){
+  const f=document.createElement("div");
+  f.className="flower";
+  f.innerText="🌸";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=12+Math.random()*10+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+<audio id="music" loop>
+  <source src="Nadin Amizah - Semua Aku Dirayakan (Official Music Video).mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <div class="card">
+    <h2>🔐 Halaman Rahasia</h2>
+    <input id="pass" placeholder="Password">
+    <button onclick="login()">Masuk</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="p2">
+  <div class="card">
+    <h2>🎁 Hai <span id="nama"></span></h2>
+    <p>Hari ini kamu <b><span id="umur"></span> tahun</b></p>
+    <button onclick="go(3)">💌 Buka Surat</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="p3">
+  <div class="card">
+    <div class="envelope" onclick="openLetter()">✉️</div>
+    <button class="home" onclick="go(2)">Home</button>
+  </div>
+</div>
+
+<div class="letter hidden" id="letter">
+  <h3>Untuk <span id="nama2"></span> 🤍</h3>
+  <p>Semua yang datang hari ini pantas dirayakan 🌸</p>
+  <button class="next" onclick="nextGift()">Next 🎁</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="p4">
+  <div class="card">
+    <h2>🎁 Hadiah Kecil</h2>
+    <div class="gift" onclick="openGift()">🎁</div>
+    <div id="hasil"></div>
+    <button class="next" onclick="go(5)">Next ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page hidden" id="p5">
+  <div class="card">
+    <h2 style="text-align:center; margin-bottom:16px;">📸 Kenangan</h2>
+
+    <div class="media-container">
+      <!-- Video kiri -->
+      <video id="videoKenangan" controls loop style="flex:1 1 300px; min-width:250px; max-width:450px; border-radius:20px;">
+        <source src="snaptik_7558334468449242424_v2.mp4" type="video/mp4">
+        Browsermu tidak mendukung video.
+      </video>
+
+      <!-- Slideshow kanan -->
+      <div id="slideshow" style="flex:1 1 300px; min-width:250px; max-width:450px; height:200px; overflow:hidden; border-radius:20px; position:relative;">
+        <img src="foto1.jpg">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+      </div>
+    </div>
+
+    <div class="next-container">
+      <button class="next" onclick="go(6)">Next 🌷</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.media-container{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:flex-start;
+}
+#slideshow img{
+  width:100%;
+  position:absolute;
+  top:0; left:0;
+  opacity:0;
+  transition:opacity 1s;
+}
+#slideshow img:first-child{opacity:1;}
+.next-container{
+  text-align:center;
+  margin-top:16px;
+}
+.next{
+  padding:10px 30px;
+  border-radius:25px;
+  border:none;
+  background:#ffcad8;
+  color:#7b2d45;
+  cursor:pointer;
+}
+@media(max-width:600px){
+  .media-container{
+    flex-direction:column;
+  }
+  #videoKenangan, #slideshow{
+    width:100%;
+  }
+}
+</style>
+
+<script>
+/* Slideshow otomatis */
+const slides = document.querySelectorAll("#slideshow img");
+let current = 0;
+setInterval(()=>{
+  slides[current].style.opacity = 0;
+  current = (current + 1) % slides.length;
+  slides[current].style.opacity = 1;
+}, 3000);
+
+/* Kontrol musik otomatis sesuai video */
+const video = document.getElementById("videoKenangan");
+const music = document.getElementById("music");
+
+// Inisialisasi: video muted ON, musik play
+video.muted = true;
+video.play().catch(()=>{ video.muted=true; video.play(); });
+music.play().catch(()=>{});
+
+// Jika user mengubah mute video → kontrol musik otomatis
+video.addEventListener('volumechange', ()=>{
+  if(video.muted || video.volume === 0){
+    // Video mute → musik ON
+    music.play().catch(()=>{});
+  }else{
+    // Video suara → musik OFF
+    music.pause();
+  }
+});
+
+// Sinkronisasi: jika video dipause/putar
+video.addEventListener('play', ()=>{ if(!video.muted) music.pause(); });
+video.addEventListener('pause', ()=>{ if(video.muted) music.play().catch(()=>{}); });
+
+// Saat membuka page5
+function page5Init(){
+  video.play().catch(()=>{video.muted=true; video.play();});
+  music.pause();
+  video.muted=true;
+}
+</script>
+
+
+<!-- PAGE 6 -->
+<div class="page hidden" id="p6">
+  <div class="card">
+    <h2>🌷 Terus Bertumbuh</h2>
+    <p>Seperti bunga ini, semoga kamu tumbuh dengan anggun 🤍</p>
+    <a href="BUNGA.html" class="link-bunga" onclick="keBunga(event)">
+  🌸 Lihat Bunga Mekar
+</a>
+<br>
+    <button class="home" onclick="go(2)">Home</button>
+  </div>
+</div>
+
+<script>
+const NAMA="Indah";
+const LAHIR="2003-08-17";
+const PASSWORD="1708";
+
+nama.innerText=NAMA;
+nama2.innerText=NAMA;
+umur.innerText=new Date().getFullYear()-2003;
+
+function go(n){
+  [p1,p2,p3,p4,p5,p6].forEach(p=>p.classList.add("hidden"));
+  document.getElementById("p"+n).classList.remove("hidden");
+}
+function login(){
+  if(pass.value===PASSWORD){
+    go(2); music.play(); boom();
+  }else alert("Password salah");
+}
+function openLetter(){letter.classList.remove("hidden")}
+function nextGift(){letter.classList.add("hidden");go(4)}
+function openGift(){
+  hasil.innerHTML=`<div class="pop">🧸 🎂</div>`;
+  boom();
+}
+function boom(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left="50vw";
+    c.style.top="50vh";
+    c.style.background=`hsl(${Math.random()*360},100%,65%)`;
+    c.style.setProperty("--x",(Math.random()*500-250)+"px");
+    c.style.setProperty("--y",(Math.random()*500-250)+"px");
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1800);
+  }
+function keBunga(e){
+  e.preventDefault(); // ⛔ cegah pindah langsung
+
+  music.muted = false;
+  music.volume = 0.8;
+
+  const playPromise = music.play();
+
+  if(playPromise !== undefined){
+    playPromise.then(()=>{
+      setTimeout(()=>{
+        window.location.href = "BUNGA.html";
+      }, 300);
+    }).catch(()=>{
+      // fallback kalau browser rewel
+      window.location.href = "BUNGA.html";
+    });
+  }else{
+    window.location.href = "BUNGA.html";
+  }
+}}
+
+</script>
+
+</body>
+</html>
